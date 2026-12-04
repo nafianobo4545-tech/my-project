@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^\.">
+ Require all denied
+</FilesMatch>
+<Files "router.php">
+ Require all denied
+</Files>

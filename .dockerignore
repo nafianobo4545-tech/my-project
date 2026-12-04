@@ -1,0 +1,7 @@
+.git
+config/config.local.php
+.env
+.env.*
+tests/artifacts
+*.zip
+*.log

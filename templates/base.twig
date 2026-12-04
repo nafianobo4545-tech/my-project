@@ -1,0 +1,61 @@
+{% import '_macros.twig' as ui %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#234C3B">
+    <meta name="description" content="Folio is a shared book catalogue for curious readers. Discover books, keep a reading record, and make room for your next good read.">
+    <title>{% block title %}Folio — A life in books{% endblock %}</title>
+    <link rel="icon" href="{{ base }}/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ base }}/assets/style.css">
+    <script src="{{ base }}/assets/app.js" defer></script>
+</head>
+<body data-base="{{ base }}">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<aside class="sidebar" id="site-sidebar">
+    <div class="sidebar-heading">
+        <a class="brand" href="{{ base }}/index.php?page=catalogue" aria-label="Folio catalogue">
+            <span class="brand-mark">{{ ui.icon('book') }}</span>
+            <span class="brand-word">folio<span class="brand-dot">.</span></span>
+        </a>
+        <button class="menu-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar-navigation">{{ ui.icon('menu') }}</button>
+    </div>
+    <p class="brand-caption">A life in books</p>
+    <div class="sidebar-navigation" id="sidebar-navigation">
+        <nav class="primary-navigation" aria-label="Main navigation">
+            <p class="nav-label">Your reading room</p>
+            <a class="nav-link{% if active == 'catalogue' or active == 'book' %} is-active{% endif %}" href="{{ base }}/index.php?page=catalogue"{% if active == 'catalogue' %} aria-current="page"{% endif %}>{{ ui.icon('grid') }}<span>The catalogue</span><span class="nav-active-dot"></span></a>
+            <a class="nav-link{% if active == 'create' or active == 'edit' %} is-active{% endif %}" href="{{ base }}/index.php?page={{ user ? 'create' : 'login' }}"{% if active == 'create' %} aria-current="page"{% endif %}>{{ ui.icon('plus') }}<span>Add a book</span></a>
+            <a class="nav-link nav-about{% if active == 'about' %} is-active{% endif %}" href="{{ base }}/index.php?page=about"{% if active == 'about' %} aria-current="page"{% endif %}>{{ ui.icon('info') }}<span>About Folio</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-quote"><span class="quote-mark">“</span><p>There’s always room<br>for another good book.</p><span class="small-caps">Make yourself at home</span></div>
+            {% if user %}
+                <div class="account-block">
+                    <span class="avatar">{{ user.name|slice(0, 1)|upper }}</span>
+                    <div class="account-copy"><span class="account-name">{{ user.name }}</span><span class="account-label">Your reading account</span></div>
+                    <form action="{{ base }}/index.php?page=logout" method="post" class="logout-form"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="icon-button" type="submit" aria-label="Sign out" title="Sign out">{{ ui.icon('logout') }}</button></form>
+                </div>
+            {% else %}
+                <div class="sidebar-signin"><p>A shelf of your own.</p><span>Sign in to add and manage books.</span><a class="button button-primary button-full" href="{{ base }}/index.php?page=login">Sign in {{ ui.icon('arrow-right') }}</a><a class="quiet-link" href="{{ base }}/index.php?page=register">New here? Create an account</a></div>
+            {% endif %}
+        </div>
+    </div>
+</aside>
+<div class="main-shell">
+    <header class="site-topbar"><span class="topbar-label">A catalogue for the curious</span><span class="topbar-detail">Good stories. Well kept.</span></header>
+    <main id="main-content" tabindex="-1">
+        {% if flash %}
+            <div class="flash-stack" aria-live="polite">
+            {% for item in flash %}
+                <div class="flash flash-{{ item.type == 'success' ? 'success' : (item.type in ['error', 'danger'] ? 'error' : 'info') }}" role="{{ item.type in ['error', 'danger'] ? 'alert' : 'status' }}">{{ ui.icon(item.type == 'success' ? 'check' : 'info') }}<span>{{ item.message }}</span><button class="flash-dismiss icon-button" type="button" aria-label="Dismiss message">{{ ui.icon('close') }}</button></div>
+            {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer"><a href="{{ base }}/index.php?page=catalogue">folio.</a><span>A little order. A lot of possibility.</span><a href="{{ base }}/index.php?page=about">Made for readers {{ ui.icon('arrow-right') }}</a></footer>
+</div>
+</body>
+</html>

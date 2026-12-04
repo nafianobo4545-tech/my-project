@@ -1,0 +1,13 @@
+{
+    "name": "folio/student-catalogue",
+    "description": "PHP and MySQL book catalogue for the 5CS045 assessment",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "twig/twig": "^3.0"
+    }
+}

@@ -1,0 +1,17 @@
+{% extends 'base.twig' %}
+{% import '_macros.twig' as ui %}
+{% block title %}{{ book.title }} — Folio{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ base }}/index.php?page=catalogue">{{ ui.icon('arrow-left') }} Back to the catalogue</a>
+<article class="book-detail">
+    <div class="detail-cover-column">{{ ui.cover(book, true) }}<p class="cover-caption">A Folio cover · {{ book.cover_style|default('forest')|capitalize }} edition</p></div>
+    <div class="detail-information">
+        <p class="eyebrow">{{ book.genre }} <span class="eyebrow-separator">/</span> {{ book.publication_year }}</p>
+        <h1>{{ book.title }}</h1><p class="detail-author">by <span>{{ book.author }}</span></p>
+        <div class="detail-status"><span class="status-badge status-{{ book.status == 'Read' ? 'read' : (book.status == 'Reading' ? 'reading' : 'to-read') }}"><i></i>{{ book.status }}</span>{% if book.rating %}<div class="rating-stars" aria-label="Rated {{ book.rating }} out of 5 stars">{% for i in 1..5 %}<span class="{% if i <= book.rating %}star-filled{% else %}star-empty{% endif %}">{{ ui.icon('star') }}</span>{% endfor %}<span class="rating-text">{{ book.rating }} / 5</span></div>{% else %}<span class="unrated">Not yet rated</span>{% endif %}</div>
+        <section class="detail-description"><h2>Between the covers</h2>{% if book.description %}<p>{{ book.description }}</p>{% else %}<p class="muted">There isn’t a description for this book yet. Sometimes a title is all the invitation you need.</p>{% endif %}</section>
+        <dl class="book-facts"><div><dt>Author</dt><dd>{{ book.author }}</dd></div><div><dt>Genre</dt><dd>{{ book.genre }}</dd></div><div><dt>Published</dt><dd>{{ book.publication_year }}</dd></div><div><dt>ISBN</dt><dd class="isbn">{{ book.isbn|default('Not provided', true) }}</dd></div><div><dt>Added by</dt><dd>{{ book.owner_name|default('A Folio reader', true) }}</dd></div><div><dt>On the shelf since</dt><dd>{% if book.created_at %}<time datetime="{{ book.created_at|date('Y-m-d') }}">{{ book.created_at|date('j F Y') }}</time>{% else %}Not recorded{% endif %}</dd></div></dl>
+        {% if can_edit %}<div class="detail-actions"><a class="button button-primary" href="{{ base }}/index.php?page=edit&amp;id={{ book.id }}">{{ ui.icon('edit') }} Edit this book</a><a class="button button-danger-quiet" href="{{ base }}/index.php?page=delete&amp;id={{ book.id }}">{{ ui.icon('trash') }} Delete book</a></div><p class="ownership-note">This is your catalogue entry. Only you can edit or delete it.</p>{% else %}<div class="reader-note">{{ ui.icon('book') }}<p>A shared shelf, a personal record.<br><span>Reading status and rating belong to the reader who added this book.</span></p></div>{% endif %}
+    </div>
+</article>
+{% endblock %}

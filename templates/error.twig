@@ -1,0 +1,6 @@
+{% extends 'base.twig' %}
+{% import '_macros.twig' as ui %}
+{% block title %}{{ code }} — {{ title }} — Folio{% endblock %}
+{% block content %}
+<section class="error-page"><div class="error-code" aria-hidden="true">{{ code }}</div><p class="eyebrow">A pause between chapters · Error {{ code }}</p><h1>{{ title }}</h1><p>{{ message }}</p><div class="error-actions"><a class="button button-primary" href="{{ base }}/index.php?page=catalogue">{{ ui.icon('arrow-left') }} Back to the catalogue</a>{% if not user and code in [401, 403] %}<a class="button button-quiet" href="{{ base }}/index.php?page=login">Sign in</a>{% endif %}</div><span class="error-footnote">There are still plenty of good stories on the shelf.</span></section>
+{% endblock %}

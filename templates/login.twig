@@ -1,0 +1,18 @@
+{% extends 'base.twig' %}
+{% import '_macros.twig' as ui %}
+{% block title %}Sign in — Folio{% endblock %}
+{% block content %}
+<div class="auth-layout">
+<section class="auth-story"><p class="eyebrow"><span></span> Your place in the reading room</p><h1>Welcome<br>back to<br>the shelf<span class="heading-dot">.</span></h1><p>A familiar favourite. A fresh discovery.<br>Pick up where you left off.</p><div class="auth-book-art" aria-hidden="true"><div class="art-book art-book-one"><span>THE<br>READING<br>LIFE</span><small>FOLIO COLLECTION</small></div><div class="art-book art-book-two"><span>One more<br>chapter.</span><small>A GOOD PLACE TO BEGIN</small></div></div></section>
+<section class="auth-panel surface"><p class="eyebrow">A shelf of your own</p><h2>Sign in to Folio</h2><p class="auth-intro">Your books are waiting for you.</p>
+<form action="{{ base }}/index.php?page=login" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if errors|default([]) %}<div class="form-error-summary" role="alert"><strong>We couldn’t sign you in.</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <div class="form-field"><label for="email">Email address</label><input type="email" id="email" name="email" value="{{ email|default('') }}" autocomplete="username" maxlength="190" placeholder="you@example.com" required{% if errors.email is defined %} aria-invalid="true" aria-describedby="email-error"{% endif %}>{% if errors.email is defined %}<p class="field-error" id="email-error">{{ errors.email }}</p>{% endif %}</div>
+    <div class="form-field"><label for="password">Password</label><div class="password-field"><input type="password" id="password" name="password" autocomplete="current-password" maxlength="72" required><button type="button" class="password-toggle" data-password-target="password" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button></div>{% if errors.password is defined %}<p class="field-error" id="password-error">{{ errors.password }}</p>{% endif %}</div>
+    {% include '_human_check.twig' %}
+    <button class="button button-primary button-full auth-submit" type="submit">Sign in {{ ui.icon('arrow-right') }}</button>
+</form><p class="auth-switch">New to the collection? <a href="{{ base }}/index.php?page=register">Create an account</a></p><div class="auth-browse">Just looking? <a href="{{ base }}/index.php?page=catalogue">Browse the catalogue without signing in.</a></div>
+</section>
+</div>
+{% endblock %}

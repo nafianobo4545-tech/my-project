@@ -1,0 +1,46 @@
+{% extends 'base.twig' %}
+{% import '_macros.twig' as ui %}
+{% block title %}The catalogue — Folio{% endblock %}
+{% block content %}
+<section class="page-heading catalogue-heading">
+    <div><p class="eyebrow"><span></span> The shared collection</p><h1>A world between<br>the covers<span class="heading-dot">.</span></h1><p class="page-intro">Old favourites, new discoveries, and the books still waiting.<br class="desktop-break"> Find your next chapter here.</p></div>
+    <a class="button button-primary heading-action" href="{{ base }}/index.php?page={{ user ? 'create' : 'login' }}">{{ ui.icon('plus') }} Add a book</a>
+</section>
+<section class="collection-stats" aria-label="Collection statistics">
+    <div class="stat"><span class="stat-number">{{ stats.total|number_format }}</span><span class="stat-label">Books on the shelf</span></div>
+    <div class="stat"><span class="stat-number">{{ stats.authors|number_format }}</span><span class="stat-label">Distinct voices</span></div>
+    <div class="stat"><span class="stat-number">{{ stats.genres|number_format }}</span><span class="stat-label">Genres to explore</span></div>
+    <div class="stat-note">{{ ui.icon('book') }}<span>A collection that grows<br>one good book at a time.</span></div>
+</section>
+<form class="catalogue-filters" action="{{ base }}/index.php" method="get" id="catalogue-filters" role="search" aria-label="Search and filter books">
+    <input type="hidden" name="page" value="catalogue">
+    <div class="search-row">
+        <div class="search-field"><label class="visually-hidden" for="search">Search by book title or author</label>{{ ui.icon('search') }}<input type="search" id="search" name="q" value="{{ filters.q }}" placeholder="Search a title or an author…" autocomplete="off" aria-describedby="search-hint" aria-controls="suggestions" aria-autocomplete="list" aria-expanded="false" role="combobox"><div id="suggestions" class="suggestions" role="listbox" aria-label="Book suggestions" hidden></div></div>
+        <button class="button button-primary search-button" type="submit">Search {{ ui.icon('arrow-right') }}</button>
+    </div>
+    <span id="search-hint" class="visually-hidden">Type to search the catalogue. When suggestions appear, use the up and down arrows to browse and Enter to open a book. Press Escape to close suggestions.</span>
+    <div class="filter-row">
+        <div class="filter-select"><label for="genre-filter">Genre</label><select id="genre-filter" name="genre"><option value="">All genres</option>{% for genre in genres %}<option value="{{ genre }}"{% if filters.genre == genre %} selected{% endif %}>{{ genre }}</option>{% endfor %}</select>{{ ui.icon('chevron-down') }}</div>
+        <div class="filter-year"><label for="year-filter">Published</label><input id="year-filter" type="number" name="year" min="1000" max="2100" step="1" placeholder="Any year" value="{{ filters.year }}"></div>
+        <div class="filter-select"><label for="status-filter">Reading status</label><select id="status-filter" name="status"><option value="">All statuses</option>{% for status in ['To read', 'Reading', 'Read'] %}<option value="{{ status }}"{% if filters.status == status %} selected{% endif %}>{{ status }}</option>{% endfor %}</select>{{ ui.icon('chevron-down') }}</div>
+        <div class="filter-select sort-select"><label for="sort-filter">Sort by</label><select id="sort-filter" name="sort"><option value="newest"{% if filters.sort == 'newest' %} selected{% endif %}>Recently added</option><option value="title"{% if filters.sort == 'title' %} selected{% endif %}>Title, A–Z</option><option value="year"{% if filters.sort == 'year' %} selected{% endif %}>Publication year</option><option value="rating"{% if filters.sort == 'rating' %} selected{% endif %}>Highest rated</option></select>{{ ui.icon('chevron-down') }}</div>
+        <button class="filter-apply" type="submit">Apply {{ ui.icon('filter') }}</button>
+    </div>
+</form>
+<div class="results-heading"><h2>{% if filters.q or filters.genre or filters.year or filters.status %}Your search results{% else %}Browse the shelves{% endif %} <span>{{ total|number_format }} {{ total == 1 ? 'book' : 'books' }}</span></h2>{% if filters.q or filters.genre or filters.year or filters.status %}<a class="text-link reset-link" href="{{ base }}/index.php?page=catalogue">{{ ui.icon('close') }} Clear filters</a>{% else %}<span class="results-aside">Something for every chapter of life</span>{% endif %}</div>
+{% if books %}
+    <div class="book-grid">
+    {% for book in books %}
+        <article class="book-card">
+            <a class="book-cover-link" href="{{ base }}/index.php?page=book&amp;id={{ book.id }}" aria-label="View {{ book.title }} by {{ book.author }}">{{ ui.cover(book) }}<span class="cover-hover">Open book {{ ui.icon('arrow-right') }}</span></a>
+            <div class="book-card-body"><div class="book-card-meta"><span>{{ book.genre }}</span><span>{{ book.publication_year }}</span></div><h3><a href="{{ base }}/index.php?page=book&amp;id={{ book.id }}">{{ book.title }}</a></h3><p class="book-author">{{ book.author }}</p><div class="book-card-footer"><span class="status-badge status-{{ book.status == 'Read' ? 'read' : (book.status == 'Reading' ? 'reading' : 'to-read') }}"><i></i>{{ book.status }}</span>{% if book.rating %}<span class="card-rating" aria-label="Rated {{ book.rating }} out of 5">{{ ui.icon('star') }} {{ book.rating }}<span class="rating-denominator">/5</span></span>{% else %}<span class="unrated">Not yet rated</span>{% endif %}</div></div>
+        </article>
+    {% endfor %}
+    </div>
+    {% if pages > 1 %}
+    <nav class="pagination" aria-label="Catalogue pages"><span class="pagination-summary">Page {{ page_number }} of {{ pages }}</span><div class="pagination-links">{% if page_number > 1 %}<a class="pagination-arrow" href="{{ base }}/index.php?page=catalogue&amp;p={{ page_number - 1 }}&amp;{{ query_suffix }}" aria-label="Previous page">{{ ui.icon('chevron-left') }}</a>{% endif %}{% for item in pagination %}<a class="pagination-number{% if item.number == page_number %} is-current{% endif %}" href="{{ item.url }}"{% if item.number == page_number %} aria-current="page"{% endif %}>{{ item.number }}</a>{% endfor %}{% if page_number < pages %}<a class="pagination-arrow" href="{{ base }}/index.php?page=catalogue&amp;p={{ page_number + 1 }}&amp;{{ query_suffix }}" aria-label="Next page">{{ ui.icon('chevron-right') }}</a>{% endif %}</div></nav>
+    {% endif %}
+{% else %}
+    <section class="empty-state"><span class="empty-state-icon">{{ ui.icon('book') }}</span><p class="eyebrow">An open page</p><h2>{% if filters.q or filters.genre or filters.year or filters.status %}No books on this shelf. Yet.{% else %}Every collection starts with one book.{% endif %}</h2><p>{% if filters.q or filters.genre or filters.year or filters.status %}Try a different title, author, or a little less filtering.<br>Your next good read might be just around the corner.{% else %}Add a favourite, a recent discovery, or something you can’t wait to read.{% endif %}</p><a class="button button-primary" href="{{ base }}/index.php?page={{ filters.q or filters.genre or filters.year or filters.status ? 'catalogue' : (user ? 'create' : 'login') }}">{% if filters.q or filters.genre or filters.year or filters.status %}Browse all books{% else %}{{ ui.icon('plus') }} Add the first book{% endif %}</a></section>
+{% endif %}
+{% endblock %}

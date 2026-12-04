@@ -1,0 +1,7 @@
+{% extends 'base.twig' %}
+{% import '_macros.twig' as ui %}
+{% block title %}Delete {{ book.title }} — Folio{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ base }}/index.php?page=book&amp;id={{ book.id }}">{{ ui.icon('arrow-left') }} Back to the book</a>
+<section class="delete-panel surface"><span class="delete-icon">{{ ui.icon('trash') }}</span><p class="eyebrow">A final check</p><h1>Remove this book<br>from the shelf?</h1><p class="delete-intro">You’re about to delete this catalogue entry.</p><div class="delete-book-summary">{{ ui.cover(book) }}<div><span class="small-caps">{{ book.genre }}</span><h2>{{ book.title }}</h2><p>by {{ book.author }}</p><span class="muted">{{ book.publication_year }}</span></div></div><div class="delete-warning" role="note">{{ ui.icon('info') }}<p><strong>This cannot be undone.</strong> The book’s details, reading status, and rating will be removed from the shared catalogue. Your account and other books will not be affected.</p></div><form action="{{ base }}/index.php?page=delete&amp;id={{ book.id }}" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="confirmed" value="1"><div class="form-actions"><a class="button button-primary" href="{{ base }}/index.php?page=book&amp;id={{ book.id }}">Keep this book</a><button class="button button-danger" type="submit">{{ ui.icon('trash') }} Yes, delete this book</button></div></form></section>
+{% endblock %}

@@ -1,0 +1,273 @@
+{
+  "runs": [
+    {
+      "suite": "HTTP/security regression",
+      "target": "http://127.0.0.1:3000",
+      "timestamp": "2026-12-04T10:44:29Z",
+      "checks": [
+        {
+          "test": "Public MySQL catalogue",
+          "passed": true,
+          "evidence": "HTTP 200; newest sample title visible"
+        },
+        {
+          "test": "Security response headers",
+          "passed": true,
+          "evidence": "X-Content-Type-Options; Referrer-Policy; Content-Security-Policy"
+        },
+        {
+          "test": "Session cookie flags",
+          "passed": true,
+          "evidence": "Preview cookie HttpOnly/Secure/SameSite=None inspected"
+        },
+        {
+          "test": "Combined genre and year search",
+          "passed": true,
+          "evidence": "HTTP 200; three matching sample books, Dune absent"
+        },
+        {
+          "test": "Search SQL injection",
+          "passed": true,
+          "evidence": "HTTP 200; injection text does not return sample records"
+        },
+        {
+          "test": "Sort allowlist",
+          "passed": true,
+          "evidence": "HTTP 400"
+        },
+        {
+          "test": "Year validation",
+          "passed": true,
+          "evidence": "HTTP 400"
+        },
+        {
+          "test": "AJAX autocomplete",
+          "passed": true,
+          "evidence": "JSON suggestions=1"
+        },
+        {
+          "test": "Unauthenticated create denied",
+          "passed": true,
+          "evidence": "HTTP 303; redirect to login"
+        },
+        {
+          "test": "Registration CSRF",
+          "passed": true,
+          "evidence": "HTTP 403"
+        },
+        {
+          "test": "Incorrect CAPTCHA rejected",
+          "passed": true,
+          "evidence": "HTTP 422"
+        },
+        {
+          "test": "Password length validation",
+          "passed": true,
+          "evidence": "HTTP 422"
+        },
+        {
+          "test": "CAPTCHA is single-use",
+          "passed": true,
+          "evidence": "HTTP 422; repeated answer rejected"
+        },
+        {
+          "test": "Account registration",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Session fixation protection",
+          "passed": true,
+          "evidence": "Session identifier rotated after registration"
+        },
+        {
+          "test": "Create CSRF",
+          "passed": true,
+          "evidence": "HTTP 403"
+        },
+        {
+          "test": "Book year and ISBN validation",
+          "passed": true,
+          "evidence": "HTTP 422"
+        },
+        {
+          "test": "Create record",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Stored XSS output escaping",
+          "passed": true,
+          "evidence": "Stored script and image payloads are escaped HTML text"
+        },
+        {
+          "test": "AJAX JSON escaping",
+          "passed": true,
+          "evidence": "JSON uses Unicode hex escaping for HTML-sensitive characters"
+        },
+        {
+          "test": "Second owner registration",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Ownership check on edit",
+          "passed": true,
+          "evidence": "HTTP 403"
+        },
+        {
+          "test": "Ownership check on delete",
+          "passed": true,
+          "evidence": "HTTP 403"
+        },
+        {
+          "test": "Cross-user POST deletion denied",
+          "passed": true,
+          "evidence": "HTTP 403"
+        },
+        {
+          "test": "Amend record",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Amend persists in MySQL",
+          "passed": true,
+          "evidence": "Updated title returned on detail page"
+        },
+        {
+          "test": "GET delete only confirms",
+          "passed": true,
+          "evidence": "HTTP 200; confirmation form"
+        },
+        {
+          "test": "GET deletion does not mutate",
+          "passed": true,
+          "evidence": "Book still exists: HTTP 200"
+        },
+        {
+          "test": "Explicit delete confirmation required",
+          "passed": true,
+          "evidence": "HTTP 400"
+        },
+        {
+          "test": "Delete owned record",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Deleted record not found",
+          "passed": true,
+          "evidence": "HTTP 404"
+        },
+        {
+          "test": "GET logout not allowed",
+          "passed": true,
+          "evidence": "HTTP 405"
+        },
+        {
+          "test": "POST logout",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Protected page after logout",
+          "passed": true,
+          "evidence": "HTTP 303; redirected to sign in"
+        },
+        {
+          "test": "Password verification login",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Private path blocked /../config/config.local.php",
+          "passed": true,
+          "evidence": "HTTP 404"
+        },
+        {
+          "test": "Private path blocked /config/config.local.php",
+          "passed": true,
+          "evidence": "HTTP 404"
+        },
+        {
+          "test": "Private path blocked /.git/config",
+          "passed": true,
+          "evidence": "HTTP 404"
+        },
+        {
+          "test": "Private path blocked /router.php",
+          "passed": true,
+          "evidence": "HTTP 404"
+        },
+        {
+          "test": "Route traversal denied",
+          "passed": true,
+          "evidence": "HTTP 404"
+        },
+        {
+          "test": "CAPTCHA honeypot rejects filled field",
+          "passed": true,
+          "evidence": "HTTP 422"
+        },
+        {
+          "test": "Login SQL injection",
+          "passed": true,
+          "evidence": "HTTP 422; generic authentication failure"
+        },
+        {
+          "test": "Login rate limiting",
+          "passed": true,
+          "evidence": "HTTP 429; Retry-After=900"
+        }
+      ]
+    },
+    {
+      "suite": "password-edge regression",
+      "target": "http://127.0.0.1:3000",
+      "timestamp": "2026-12-04T10:44:59Z",
+      "checks": [
+        {
+          "test": "NUL password rejected cleanly",
+          "passed": true,
+          "evidence": "HTTP 422, not a server error"
+        },
+        {
+          "test": "72-byte password accepted",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "bcrypt suffix truncation blocked",
+          "passed": true,
+          "evidence": "HTTP 422; oversized suffix does not authenticate"
+        },
+        {
+          "test": "Exact 72-byte password authenticates",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Whitespace password registration",
+          "passed": true,
+          "evidence": "HTTP 303"
+        },
+        {
+          "test": "Whitespace remains significant",
+          "passed": true,
+          "evidence": "HTTP 422; trimmed password rejected"
+        },
+        {
+          "test": "Exact whitespace password works",
+          "passed": true,
+          "evidence": "HTTP 303"
+        }
+      ]
+    }
+  ],
+  "composer_audit": {
+    "timestamp": "2026-12-04",
+    "result": "No security vulnerability advisories found."
+  },
+  "scope_note": "Local loopback evidence only. It does not represent a scan of mi-linux or the tutor-specified browser security extension."
+}

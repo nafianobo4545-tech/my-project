@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(app|bin|config|database|docs|templates|tests|vendor)(/|$) - [F,L]
+<FilesMatch "^(composer\.(json|lock)|TODO\.md|README\.md|\.env.*|\.git.*)$">
+ Require all denied
+</FilesMatch>

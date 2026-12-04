@@ -1,0 +1,7 @@
+/config/config.local.php
+/.env
+/node_modules/
+/tests/artifacts/
+/tests/*.json
+*.zip
+*.log

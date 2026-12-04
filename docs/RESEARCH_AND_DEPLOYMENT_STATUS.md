@@ -1,0 +1,13 @@
+# Research and deployment status — 4 December 2026
+
+GitHub's repository search for `5CS045` returned 102 public repository matches when checked. The visited assessment-labelled [brajdi/5cs045-gamevault](https://github.com/brajdi/5cs045-gamevault) describes itself as “Fullstack Development Assessment” and contains PHP, AJAX, templates and SQL folders. Its auth forms demonstrate a session arithmetic CAPTCHA with a honeypot, which was a useful rubric reference; Folio now implements its own version. [NibbsMate/FULLSTACKDEVELOPMENT-5CS045](https://github.com/NibbsMate/FULLSTACKDEVELOPMENT-5CS045) describes weekly workshops. These are relevant student examples, not proof of an official or identical assessment. No source from either student repository was copied.
+
+Folio uses [Twig](https://github.com/twigphp/twig), BSD-3-Clause, installed and pinned by Composer, and self-hosted [Libre Baskerville](https://github.com/impallari/libre-baskerville), SIL OFL 1.1, from the Google Fonts repository. Their licences are included with the source.
+
+Implementation references read: [OWASP SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) for parameterized queries, structural allowlists and least-privilege database access; [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) for random session-bound form tokens and the limits of SameSite cookies.
+
+## School deployment
+
+The user supplied SFTP access for mi-linux.wlv.ac.uk and student account 2445787. The hostname resolved and port 22 accepted TCP connections, but the connection closed before an SSH protocol banner and before authentication. Paramiko reported `SSHException: Error reading SSH protocol banner`. This is not a rejected-password result. The user later shared an existing weather prototype URL, but HTTP and HTTPS requests to it also failed from the build environment. It is not Folio's verified URL and must not be overwritten without permission. No files were read from or uploaded to the account, and no changes were made to the school database. The application has only been tested in an isolated local environment at this point.
+
+A working student URL must be recorded only after the account's web-root mapping and actual deployed PHP/MySQL application are verified. A PHP example containing a localhost database setting was provided, but localhost must be tested from the school PHP host and not this build environment. The posted database password should be rotated before use. Credentials are excluded from all submission files.

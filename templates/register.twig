@@ -1,0 +1,20 @@
+{% extends 'base.twig' %}
+{% import '_macros.twig' as ui %}
+{% block title %}Create an account — Folio{% endblock %}
+{% block content %}
+<div class="auth-layout register-layout">
+<section class="auth-story"><p class="eyebrow"><span></span> Every reader has a story</p><h1>Make yourself<br>at home<span class="heading-dot">.</span></h1><p>A place for your favourites.<br>A record of your reading life.</p><div class="registration-benefits"><div>{{ ui.icon('plus') }}<span>Add books to the shared collection</span></div><div>{{ ui.icon('book') }}<span>Keep track of reading status and ratings</span></div><div>{{ ui.icon('edit') }}<span>Update your own entries whenever you like</span></div></div><div class="registration-quote"><span>“</span><p>The next chapter<br>starts with a first page.</p></div></section>
+<section class="auth-panel surface"><p class="eyebrow">Join the reading room</p><h2>Create your account</h2><p class="auth-intro">A few details, and a shelf to call your own.</p>
+<form action="{{ base }}/index.php?page=register" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if errors|default([]) %}<div class="form-error-summary" role="alert"><strong>Please check the details below.</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+    <div class="form-field"><label for="name">Your name</label><input type="text" id="name" name="name" value="{{ name|default('') }}" autocomplete="name" required minlength="2" maxlength="80" placeholder="How should we call you?"{% if errors.name is defined %} aria-invalid="true" aria-describedby="name-error"{% endif %}>{% if errors.name is defined %}<p class="field-error" id="name-error">{{ errors.name }}</p>{% endif %}</div>
+    <div class="form-field"><label for="email">Email address</label><input type="email" id="email" name="email" value="{{ email|default('') }}" autocomplete="email" required maxlength="190" placeholder="you@example.com"{% if errors.email is defined %} aria-invalid="true" aria-describedby="email-error"{% endif %}>{% if errors.email is defined %}<p class="field-error" id="email-error">{{ errors.email }}</p>{% endif %}</div>
+    <div class="form-field"><label for="password">Password</label><div class="password-field"><input type="password" id="password" name="password" autocomplete="new-password" minlength="12" maxlength="72" required aria-describedby="password-hint{% if errors.password is defined %} password-error{% endif %}"{% if errors.password is defined %} aria-invalid="true"{% endif %}><button type="button" class="password-toggle" data-password-target="password" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button></div><p class="field-hint" id="password-hint">12–72 bytes; spaces count. Plain English characters use one byte each.</p>{% if errors.password is defined %}<p class="field-error" id="password-error">{{ errors.password }}</p>{% endif %}</div>
+    <div class="form-field"><label for="confirm_password">Confirm password</label><div class="password-field"><input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required{% if errors.confirm_password is defined %} aria-invalid="true" aria-describedby="confirm_password-error"{% endif %}><button type="button" class="password-toggle" data-password-target="confirm_password" aria-controls="confirm_password" aria-label="Show confirmation password" aria-pressed="false">Show</button></div>{% if errors.confirm_password is defined %}<p class="field-error" id="confirm_password-error">{{ errors.confirm_password }}</p>{% endif %}</div>
+    {% include '_human_check.twig' %}
+    <button class="button button-primary button-full auth-submit" type="submit">Create account {{ ui.icon('arrow-right') }}</button>
+</form><p class="auth-switch">Already have a shelf? <a href="{{ base }}/index.php?page=login">Sign in</a></p><div class="auth-browse">Your name is displayed on the books you add.</div>
+</section>
+</div>
+{% endblock %}

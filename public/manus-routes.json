@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Collection"},{"path":"/index.php?page=about","title":"About Folio"},{"path":"/index.php?page=login","title":"Sign in"},{"path":"/index.php?page=register","title":"Create account"},{"path":"/index.php?page=create","title":"Add a book"}]}

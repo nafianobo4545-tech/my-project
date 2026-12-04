@@ -1,0 +1,10 @@
+<div class="form-field human-check">
+    <label for="human_check">Quick human check: {{ human_check_question }}</label>
+    <input type="number" id="human_check" name="human_check" inputmode="numeric" min="2" max="18" step="1" required autocomplete="off" aria-describedby="human-check-hint{% if errors.captcha is defined %} human-check-error{% endif %}"{% if errors.captcha is defined %} aria-invalid="true"{% endif %}>
+    <p class="field-hint" id="human-check-hint">Enter the sum to continue. This one-time question expires after 10 minutes.</p>
+    {% if errors.captcha is defined %}<p class="field-error" id="human-check-error">{{ errors.captcha }}</p>{% endif %}
+</div>
+<div class="captcha-trap" aria-hidden="true">
+    <label for="contact_note">Leave this field empty</label>
+    <input type="text" id="contact_note" name="contact_note" tabindex="-1" autocomplete="off">
+</div>
