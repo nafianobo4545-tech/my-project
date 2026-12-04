@@ -2,9 +2,7 @@
 
 Folio is a shared book catalogue built with PHP, MySQL, and Twig. Visitors can browse and search without an account. Registered users can add books, then edit or delete only records they own. Reading status and ratings belong to each catalogue record, not to a separate private reading list.
 
-**School deployment is pending.** The school hostname and account were supplied, but SFTP failed before authentication; no account path or live assessment URL has been verified. The instructions below are not evidence that the application has been deployed or tested on mi-linux.
 
-## Requirements
 
 Use PHP **8.1 or newer**, with `pdo_mysql` and `mbstring`, and an existing MySQL **8** database. MariaDB is likely compatible, but compatibility has not been verified. Both the command-line and web-server PHP installations need the required extensions.
 
